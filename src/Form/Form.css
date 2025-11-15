@@ -1,0 +1,181 @@
+html {
+scroll-behavior: smooth;
+}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+text-transform: capitalize;
+list-style: none;
+text-decoration: none;
+}
+.form{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height:fit-content;
+    gap: 20px;
+    width: 90%;
+    margin: 100px auto auto auto;
+    background-color: #aad9ff52;
+    border-radius: 20px;
+    padding: 20px;
+}
+.form .bookform form{
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    justify-content: space-between;
+    padding: 20px;
+    max-height: 700px;
+    gap: 10px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+}
+.form .bookform form input,.form .bookform form select{
+    padding: 10px;
+    background-color: transparent;
+    border-radius: 10px;
+    outline: none;
+    border: 1px solid rgb(110, 104, 104);
+    transition: 1s all ;
+}
+.imgForm {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imgForm .mainimg {
+  object-fit: cover;
+  width: fit-content;
+  border-radius: 20px;
+  z-index: 2;
+  position: relative;
+}
+.imgForm .design {
+  position: absolute;
+  width: auto;
+  height:auto;
+  object-fit: cover;
+  border-radius: 15px;
+  z-index: 2;
+  opacity: 9;
+  animation-duration: 7s; 
+  animation-iteration-count: infinite; 
+  animation-timing-function: ease-in; 
+}
+
+.imgForm .design:nth-child(2) { top: 10%; left: 5%; animation-name: floatVertical2; }
+.imgForm .design:nth-child(3) { top: 20%; right: 5%; animation-name: floatVertical3; }
+.imgForm .design:nth-child(4) { bottom: 15%; left: 10%; animation-name: floatHorizontal4; }
+.imgForm .design:nth-child(5) { 
+    /* width:fit-content; */
+    /* height: fit-content; */
+    bottom: -15%; right: 5%; animation-name: floatVertical5; }
+.imgForm .design:nth-child(6) { top: 10%; left: 80%; transform: translate(-50%, -50%); animation-name: floatHorizontal6; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes floatVertical2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatVertical3 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+
+@keyframes floatVertical5 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateX(-18px); }
+}
+
+@keyframes floatHorizontal4 {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(20px); }
+}
+
+@keyframes floatHorizontal6 {
+  0%, 100% { transform: translateX(-50%) translateY(-50%); }
+  50% { transform: translateX(-10%) translateY(-55%); }
+}
+@media (max-width: 1199px) and (min-width: 720px) {
+  .form {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .imgForm {
+    flex: 1;
+    min-width: 45%;
+  }
+
+  .imgForm .mainimg {
+    width: 100%;
+    height: auto;
+  }
+
+  .imgForm .design {
+    width: 70px;
+    height: fit-content;
+    z-index: 3;
+  }
+  .imgForm .design:nth-child(5) { bottom: 15%; right: 25%; animation-name: floatVertical5; }
+
+  
+}
+
+/* ===== TABLET / SMALL SCREENS ===== */
+@media (max-width: 719px) {
+  .form {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .bookform {
+    width: 90%;
+  }
+
+  .imgForm {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .imgForm .mainimg {
+    width: 100%;
+    height: auto;
+  }
+
+  .imgForm .design {
+    width: 60px;
+    height: 6 0px;
+    margin: 5px;
+    position: absolute;
+    object-fit: cover;
+        top: unset;
+    left: unset;
+    right: unset;
+    bottom: unset;
+    margin: 0;
+
+  }
+
+  .imgForm {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+    .imgForm .design:nth-child(2) { top: 5%; left: 0%; }
+  .imgForm .design:nth-child(3) { top: 15%; right: 5%; }
+  .imgForm .design:nth-child(4) { bottom: 5%; left: 0%; }
+  .imgForm .design:nth-child(5) { bottom: 20%; left: 60%; }
+  .imgForm .design:nth-child(6) { top: 10%; left: 70%; }
+}

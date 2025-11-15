@@ -1,0 +1,190 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+text-transform: capitalize;
+list-style: none;
+text-decoration: none;
+}
+:root {
+  --deep-blue: #1e40af;
+  --sky-blue: #0ea5e9;
+  --light-blue: #0743c5;
+  --soft-blue: #535d6b;
+  --navy-text: #172554;
+  --white: #ffffff;
+}
+html {
+scroll-behavior: smooth;
+}
+body {
+width: 100%;
+height: fit-content;
+min-height: fit-content;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.containers{
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+z-index: 10;
+display: flex;
+justify-content: space-between; 
+align-items: center; 
+padding: 20px 30px;
+transition: all 0.4s ease;
+background: linear-gradient(135deg, #f7f9fb, #ffffff, #eef2f7);
+box-shadow: 0 15px 20px rgba(30, 64, 175, 0.3);
+height: 120px;
+}
+.containers:hover {
+  box-shadow: 0 6px 25px rgba(30, 64, 175, 0.4);
+}
+.NavBar{
+width: 50%;
+}
+.NavBar .nav {
+display: flex;
+font-size: 30px;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+}
+.NavBar .nav a{
+color: var(--light-blue) !important;
+text-decoration: none;
+}
+
+.NavBar .nav a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -6px;
+  left: 0;
+  background: var(--light-blue);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+.NavBar .nav a:hover::after {
+  width: 100%;
+}
+.NavBar .nav .dropdown a{
+color: #000000 !important;
+cursor: pointer;
+transition: all 0.3s ease;
+font-weight: 400;
+}
+.NavBar .nav .dropdown a:hover {
+  color: var(--sky-blue) !important;
+  text-shadow: 0 0 6px rgba(14, 165, 233, 0.3);
+  transform: translateX(4px);
+}
+.NavBar .nav li {
+cursor: pointer;
+position: relative;
+}
+.Btn{    
+font-size: 30px;
+color: #38bdf8;
+margin-left: 5px;
+display: inline-block;
+transition: transform 0.3s ease;
+}
+
+.NavBar .nav .dropdown{
+position: absolute;
+top: 100%;
+left: 0;
+font-size: 22px;
+background: var(--soft-blue) !important;
+border: 1px solid rgba(14, 165, 233, 0.2);  
+backdrop-filter: blur(8px);
+box-shadow: 0 10px 30px rgba(30, 64, 175, 0.15);
+padding: 10px;
+border-radius: 10px;
+width: 200px;
+display: flex ;
+flex-direction: column;
+gap: 8px;
+}
+.open,.close,.Logo,.social,.about{
+display: none;
+color: #38bdf8!important;
+}
+
+
+@media (max-width: 1050px) {
+.NavBar .nav{
+flex-direction: column;
+position: absolute;
+top: 0;
+width: 100vh;
+height: 100vh;
+right: 100%;
+padding-top: 100px;
+gap:30px;
+justify-content: flex-start;
+width: 100%;
+background-color: rgb(15, 15, 15);
+}
+
+.NavBar .nav.active{
+    right: 0;
+}
+.NavBar .nav .dropdown{
+position: static;
+}
+.open{
+position: absolute;
+right: 20px;
+top: 40%;
+text-align: center; 
+cursor: pointer; 
+}
+.social{
+display: block;
+position: absolute;
+width: 20%;
+bottom: 25px;
+}
+.social ul{
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 20px;
+}
+.social ul li a i{
+color: #fff;
+background-color: #0077ff;
+width: 50px;
+height: 50px;
+line-height: 50px;
+text-align: center;
+border-radius: 50%;
+}
+.about{
+display: block;
+}
+.open,.close,.Logo{
+display: block;
+font-size: 50px;
+color: #fff;
+}
+.Logo{
+position: absolute;
+top:12px;
+}
+.close{
+position: absolute;
+right: 10px;
+top: 10px;
+background-color: #0077ff;
+padding: 10px;
+border-radius: 10px;
+}
+.hide-mobile {
+    display: none;
+  }
+}
